@@ -50,6 +50,7 @@ services:
     volumes:
       - ./configs/freeradius/mods-available/sql:/etc/freeradius/mods-enabled/sql
       - ./configs/freeradius/mods-available/eap:/etc/freeradius/mods-enabled/eap
+      - ./configs/freeradius/proxy.conf:/etc/freeradius/proxy.conf
       - /home/github-deploy/wba-openroaming-connector/certs/freeradius:/etc/freeradius/certs
 volumes:
   mysql_data:

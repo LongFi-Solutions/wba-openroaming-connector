@@ -188,7 +188,13 @@ jobs:
             --zone=${{ secrets.GCP_ZONE }} \
             --command="
               set -e
-              cd /home/$DEPLOY_USER/wba-openroaming-connector/hybrid
+              cd /home/$DEPLOY_USER/wba-openroaming-connector
+              git config --global --add safe.directory /home/$DEPLOY_USER/wba-openroaming-connector
+              git update-index --skip-worktree hybrid/configs/freeradius/proxy.conf
+              git update-index --skip-worktree hybrid/configs/freeradius/mods-available/sql
+              git update-index --skip-worktree hybrid/configs/radsecproxy/radsecproxy.conf
+              git pull
+              cd hybrid
               RADSECPROXY_IMAGE=ghcr.io/$REPO_LC/radsecproxy:production \
               FREERADIUS_IMAGE=ghcr.io/$REPO_LC/freeradius:production \
               docker compose pull

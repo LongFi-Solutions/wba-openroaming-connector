@@ -23,6 +23,7 @@ services:
 
   mysql:
     image: mysql:8.0
+    restart: unless-stopped
     environment:
       MYSQL_DATABASE: radius
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
